@@ -23,7 +23,7 @@ services:
       - key: JWT_REFRESH_SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://your-promptpop-app.vercel.app
+        value: https://prompt-pop-two.vercel.app
       - key: CORS_ORIGIN_REGEX
         value: https://.*\.vercel\.app
       - key: COOKIE_SECURE
