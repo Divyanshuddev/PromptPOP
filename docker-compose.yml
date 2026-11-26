@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: promptpop-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-promptpop}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-promptpop}
+      POSTGRES_DB: ${POSTGRES_DB:-promptpop}
+    ports:
+      - "5432:5432"
+    volumes:
+      - promptpop_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promptpop -d promptpop"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: promptpop-backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-promptpop}:${POSTGRES_PASSWORD:-promptpop}@postgres:5432/${POSTGRES_DB:-promptpop}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-in-production-promptpop-secret}
+      JWT_REFRESH_SECRET_KEY: ${JWT_REFRESH_SECRET_KEY:-change-this-in-production-promptpop-refresh}
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      COOKIE_SECURE: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    container_name: promptpop-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  promptpop_pgdata:
