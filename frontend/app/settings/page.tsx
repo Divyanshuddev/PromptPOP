@@ -7,8 +7,9 @@ import { api } from "@/services/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
 import { useTheme } from "@/hooks/useTheme";
-import { cn, getAvatarUrl } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { AppShell } from "@/components/AppShell";
+import { RetroAvatar } from "@/components/ui/RetroAvatar";
 import { RetroButton, RetroLoadingGrid, RetroWindow } from "@/components/ui/RetroPrimitives";
 
 export default function SettingsPage() {
@@ -116,10 +117,11 @@ export default function SettingsPage() {
             </div>
 
             <div className="flex items-center gap-4 p-4 rounded-2xl border-2 border-[#101027] dark:border-[#8B5CF6] bg-[#FFF9F0] dark:bg-[#101027]">
-              <img
-                src={getAvatarUrl(username || user.username, profileImage)}
-                alt={username}
-                className="w-16 h-16 rounded-xl border-2 border-[#101027] bg-[#DCCBFF] object-cover"
+              <RetroAvatar
+                username={username || user.username}
+                profileImage={profileImage}
+                size={64}
+                className="w-16 h-16 rounded-xl border-2 border-[#101027] bg-[#DCCBFF] object-cover shrink-0"
               />
               <div className="flex-1 min-w-0">
                 <p className="font-display font-bold text-sm">{fullName || user.full_name}</p>

@@ -7,7 +7,7 @@ import { Calendar, Edit3, FolderKanban, Globe, UserCheck, UserPlus, Users } from
 import { api } from "@/services/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
-import { getAvatarUrl } from "@/lib/utils";
+import { RetroAvatar } from "@/components/ui/RetroAvatar";
 import type { Collection, Prompt, UserPublic } from "@/types";
 import { AppShell } from "@/components/AppShell";
 import { PromptCard } from "@/components/PromptCard";
@@ -115,9 +115,10 @@ export default function UserProfilePage() {
         <RetroWindow title={`PROFILE_${profile.username.toUpperCase()}.USR`} accent="pink">
           <div className="p-6 sm:p-8 bg-gradient-to-r from-[#DCCBFF]/40 via-white to-[#38BDF8]/15 dark:from-[#262658] dark:via-[#18183A] dark:to-[#172B4D] flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-              <img
-                src={getAvatarUrl(profile.username, profile.profile_image)}
-                alt={profile.username}
+              <RetroAvatar
+                username={profile.username}
+                profileImage={profile.profile_image}
+                size={96}
                 className="w-24 h-24 rounded-2xl border-2 border-[#101027] dark:border-[#8B5CF6] shadow-retro bg-[#DCCBFF] object-cover shrink-0"
               />
               <div className="space-y-2">

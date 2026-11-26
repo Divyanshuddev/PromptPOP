@@ -7,7 +7,7 @@ import { Check, Search, UserMinus, UserPlus, Users, X } from "lucide-react";
 import { api } from "@/services/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
-import { getAvatarUrl } from "@/lib/utils";
+import { RetroAvatar } from "@/components/ui/RetroAvatar";
 import type { Connection, ConnectionRequestsList, Prompt, UserPublic } from "@/types";
 import { AppShell } from "@/components/AppShell";
 import { PromptCard } from "@/components/PromptCard";
@@ -176,10 +176,11 @@ export default function ConnectionsPage() {
                     className="p-3.5 rounded-xl border-2 border-[#101027] dark:border-[#8B5CF6] bg-[#FFF9F0] dark:bg-[#101027] flex items-center justify-between gap-3"
                   >
                     <Link href={`/profile/${u.username}`} className="flex items-center gap-2.5 min-w-0">
-                      <img
-                        src={getAvatarUrl(u.username, u.profile_image)}
-                        alt={u.username}
-                        className="w-10 h-10 rounded-xl border border-[#101027] bg-[#DCCBFF] shrink-0"
+                      <RetroAvatar
+                        username={u.username}
+                        profileImage={u.profile_image}
+                        size={40}
+                        className="w-10 h-10 rounded-xl border border-[#101027] bg-[#DCCBFF] shrink-0 object-cover"
                       />
                       <div className="min-w-0">
                         <p className="font-display font-bold text-sm truncate">{u.full_name}</p>
@@ -230,10 +231,11 @@ export default function ConnectionsPage() {
                       className="p-3 rounded-xl border-2 border-[#101027] dark:border-[#8B5CF6] bg-[#FFF9F0] dark:bg-[#101027] flex items-center justify-between gap-2"
                     >
                       <Link href={`/profile/${req.other_user.username}`} className="flex items-center gap-2.5 min-w-0">
-                        <img
-                          src={getAvatarUrl(req.other_user.username, req.other_user.profile_image)}
-                          alt={req.other_user.username}
-                          className="w-9 h-9 rounded-lg border border-[#101027]"
+                        <RetroAvatar
+                          username={req.other_user.username}
+                          profileImage={req.other_user.profile_image}
+                          size={36}
+                          className="w-9 h-9 rounded-lg border border-[#101027] bg-[#DCCBFF] shrink-0 object-cover"
                         />
                         <div className="min-w-0">
                           <p className="font-bold text-sm truncate">{req.other_user.full_name}</p>
@@ -267,10 +269,11 @@ export default function ConnectionsPage() {
                       className="p-3 rounded-xl border-2 border-[#101027] dark:border-[#8B5CF6] bg-[#FFF9F0] dark:bg-[#101027] flex items-center justify-between gap-2"
                     >
                       <Link href={`/profile/${req.other_user.username}`} className="flex items-center gap-2.5 min-w-0">
-                        <img
-                          src={getAvatarUrl(req.other_user.username, req.other_user.profile_image)}
-                          alt={req.other_user.username}
-                          className="w-9 h-9 rounded-lg border border-[#101027]"
+                        <RetroAvatar
+                          username={req.other_user.username}
+                          profileImage={req.other_user.profile_image}
+                          size={36}
+                          className="w-9 h-9 rounded-lg border border-[#101027] bg-[#DCCBFF] shrink-0 object-cover"
                         />
                         <div className="min-w-0">
                           <p className="font-bold text-sm truncate">{req.other_user.full_name}</p>
@@ -307,10 +310,11 @@ export default function ConnectionsPage() {
                   className="p-4 rounded-2xl border-2 border-[#101027] dark:border-[#8B5CF6] bg-white dark:bg-[#18183A] shadow-retro dark:shadow-[4px_4px_0px_#8B5CF6] flex items-center justify-between gap-3"
                 >
                   <Link href={`/profile/${c.other_user.username}`} className="flex items-center gap-3 min-w-0">
-                    <img
-                      src={getAvatarUrl(c.other_user.username, c.other_user.profile_image)}
-                      alt={c.other_user.username}
-                      className="w-11 h-11 rounded-xl border-2 border-[#101027] bg-[#DCCBFF]"
+                    <RetroAvatar
+                      username={c.other_user.username}
+                      profileImage={c.other_user.profile_image}
+                      size={44}
+                      className="w-11 h-11 rounded-xl border-2 border-[#101027] bg-[#DCCBFF] shrink-0 object-cover"
                     />
                     <div className="min-w-0">
                       <p className="font-display font-bold text-sm truncate">{c.other_user.full_name}</p>

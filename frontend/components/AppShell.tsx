@@ -21,7 +21,8 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
-import { cn, getAvatarUrl } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { RetroAvatar } from "./ui/RetroAvatar";
 import { RetroButton } from "./ui/RetroPrimitives";
 import { ThemeToggle } from "./ui/ThemeToggle";
 
@@ -192,9 +193,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     onClick={() => setProfileMenuOpen((s) => !s)}
                     className="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-xl border-2 border-[#101027] dark:border-[#8B5CF6] bg-white dark:bg-[#18183A] hover:bg-[#C7FF6B] dark:hover:bg-[#C7FF6B] dark:hover:text-[#101027] transition-colors"
                   >
-                    <img
-                      src={getAvatarUrl(user.username, user.profile_image)}
-                      alt={user.username}
+                    <RetroAvatar
+                      username={user.username}
+                      profileImage={user.profile_image}
+                      size={28}
                       className="w-7 h-7 rounded-lg border border-[#101027] bg-[#DCCBFF] object-cover"
                     />
                     <span className="hidden md:inline font-display font-bold text-xs">@{user.username}</span>

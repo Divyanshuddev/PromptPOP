@@ -7,9 +7,10 @@ import { Bell, CheckCheck } from "lucide-react";
 import { api } from "@/services/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
-import { cn, formatRelativeDate, getAvatarUrl } from "@/lib/utils";
+import { cn, formatRelativeDate } from "@/lib/utils";
 import type { NotificationItem } from "@/types";
 import { AppShell } from "@/components/AppShell";
+import { RetroAvatar } from "@/components/ui/RetroAvatar";
 import {
   RetroBadge,
   RetroButton,
@@ -120,10 +121,11 @@ export default function NotificationsPage() {
               >
                 <div className="flex items-start gap-3 min-w-0">
                   {n.actor ? (
-                    <img
-                      src={getAvatarUrl(n.actor.username, n.actor.profile_image)}
-                      alt={n.actor.username}
-                      className="w-10 h-10 rounded-xl border border-[#101027] bg-[#DCCBFF] shrink-0"
+                    <RetroAvatar
+                      username={n.actor.username}
+                      profileImage={n.actor.profile_image}
+                      size={40}
+                      className="w-10 h-10 rounded-xl border border-[#101027] bg-[#DCCBFF] shrink-0 object-cover"
                     />
                   ) : (
                     <div className="w-10 h-10 rounded-xl border border-[#101027] bg-[#38BDF8] text-[#101027] flex items-center justify-center shrink-0">

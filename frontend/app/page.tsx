@@ -22,7 +22,7 @@ import type { Prompt, UserPublic } from "@/types";
 import { RetroBadge, RetroButton, RetroWindow } from "@/components/ui/RetroPrimitives";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { PromptCard } from "@/components/PromptCard";
-import { getAvatarUrl } from "@/lib/utils";
+import { RetroAvatar } from "@/components/ui/RetroAvatar";
 
 export default function LandingPage() {
   const { user } = useAuth();
@@ -363,10 +363,11 @@ export default function LandingPage() {
                     href={`/profile/${c.username}`}
                     className="rounded-2xl border-2 border-[#101027] dark:border-[#8B5CF6] bg-white dark:bg-[#101027] p-4 shadow-retro dark:shadow-[4px_4px_0px_#8B5CF6] hover:-translate-y-1 transition-transform flex items-center gap-3"
                   >
-                    <img
-                      src={getAvatarUrl(c.username, c.profile_image)}
-                      alt={c.username}
-                      className="w-12 h-12 rounded-xl border-2 border-[#101027] bg-[#DCCBFF] shrink-0"
+                    <RetroAvatar
+                      username={c.username}
+                      profileImage={c.profile_image}
+                      size={48}
+                      className="w-12 h-12 rounded-xl border-2 border-[#101027] bg-[#DCCBFF] shrink-0 object-cover"
                     />
                     <div className="min-w-0">
                       <p className="font-display font-bold text-sm truncate">{c.full_name}</p>

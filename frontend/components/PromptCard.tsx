@@ -20,8 +20,9 @@ import {
 import { api } from "@/services/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
-import { cn, formatRelativeDate, getAvatarUrl, getToolBadgeStyle, getVisibilityMeta } from "@/lib/utils";
+import { cn, formatRelativeDate, getToolBadgeStyle, getVisibilityMeta } from "@/lib/utils";
 import type { Collection, Prompt } from "@/types";
+import { RetroAvatar } from "./ui/RetroAvatar";
 import { RetroBadge } from "./ui/RetroPrimitives";
 
 export function PromptCard({
@@ -225,9 +226,10 @@ export function PromptCard({
       {/* Footer */}
       <div className="px-4 py-3 border-t-2 border-[#101027] dark:border-[#8B5CF6] bg-[#FFF9F0] dark:bg-[#141432] flex flex-wrap items-center justify-between gap-2">
         <Link href={`/profile/${prompt.owner.username}`} className="flex items-center gap-2 group min-w-0">
-          <img
-            src={getAvatarUrl(prompt.owner.username, prompt.owner.profile_image)}
-            alt={prompt.owner.username}
+          <RetroAvatar
+            username={prompt.owner.username}
+            profileImage={prompt.owner.profile_image}
+            size={28}
             className="w-7 h-7 rounded-lg border-[1.5px] border-[#101027] dark:border-[#8B5CF6] bg-[#DCCBFF] object-cover shrink-0"
           />
           <div className="min-w-0">

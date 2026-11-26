@@ -22,9 +22,10 @@ import {
 import { api } from "@/services/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
-import { formatRelativeDate, getAvatarUrl, getToolBadgeStyle, getVisibilityMeta } from "@/lib/utils";
+import { formatRelativeDate, getToolBadgeStyle, getVisibilityMeta } from "@/lib/utils";
 import type { Collection, PromptDetail } from "@/types";
 import { AppShell } from "@/components/AppShell";
+import { RetroAvatar } from "@/components/ui/RetroAvatar";
 import { RetroBadge, RetroButton, RetroLoadingGrid, RetroWindow } from "@/components/ui/RetroPrimitives";
 
 export default function PromptDetailPage() {
@@ -259,10 +260,11 @@ export default function PromptDetailPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y-2 border-[#101027]/15 dark:border-[#8B5CF6]/40">
               <Link href={`/profile/${prompt.owner.username}`} className="flex items-center gap-3 group">
-                <img
-                  src={getAvatarUrl(prompt.owner.username, prompt.owner.profile_image)}
-                  alt={prompt.owner.username}
-                  className="w-10 h-10 rounded-xl border-2 border-[#101027] bg-[#DCCBFF]"
+                <RetroAvatar
+                  username={prompt.owner.username}
+                  profileImage={prompt.owner.profile_image}
+                  size={40}
+                  className="w-10 h-10 rounded-xl border-2 border-[#101027] bg-[#DCCBFF] shrink-0 object-cover"
                 />
                 <div>
                   <p className="font-display font-bold text-sm group-hover:text-[#8B5CF6] dark:group-hover:text-[#C7FF6B]">
