@@ -68,4 +68,9 @@ def health_check():
 @app.get("/health/db", tags=["Health"])
 def health_db_check(db: Session = Depends(get_db)):
     db.execute(text("SELECT 1"))
-    return {"status": "ok", "database": "connected"}
+    return {
+        "status": "ok",
+        "database": "connected",
+        "neon_branch": settings.NEON_BRANCH,
+        "neon_branch_id": settings.NEON_BRANCH_ID,
+    }

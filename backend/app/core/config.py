@@ -1,6 +1,10 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import List, Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+ROOT_DIR = BACKEND_DIR.parent
 
 
 def normalize_database_url(url: str) -> str:
@@ -26,6 +30,8 @@ class Settings(BaseSettings):
     # Neon Postgres: use pooled (-pooler) URL for DATABASE_URL, direct URL for DATABASE_URL_UNPOOLED
     DATABASE_URL: str = "postgresql+psycopg://promptpop:promptpop@localhost:5432/promptpop"
     DATABASE_URL_UNPOOLED: Optional[str] = None
+    NEON_BRANCH: Optional[str] = None
+    NEON_BRANCH_ID: Optional[str] = None
     TEST_DATABASE_URL: str = "sqlite+pysqlite:///./test_promptpop.db"
 
     JWT_SECRET_KEY: str = "dev-secret-key-change-in-production-promptpop-99"
@@ -40,7 +46,12 @@ class Settings(BaseSettings):
     CORS_ORIGIN_REGEX: Optional[str] = r"https://.*\.vercel\.app"
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(
+            BACKEND_DIR / ".env",
+            BACKEND_DIR / ".env.local",
+            ROOT_DIR / ".env",
+            ROOT_DIR / ".env.local",
+        ),
         env_file_encoding="utf-8",
         extra="ignore",
     )
